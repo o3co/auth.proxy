@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.7] — 2026-12-02
+
+This release removes `cross-env`, and with it `cross-spawn`, from the runtime
+image. Nothing in the proxy's behaviour or configuration changes. **Rebuild
+your images.**
+
+### Security
+
+- **The runtime image carries no `cross-spawn` (#222).** `cross-env` was listed
+  as a production dependency although no script and no source file uses it, so
+  the image carried it and its `cross-spawn` 7.0.6, which Trivy reports as
+  [CVE-2026-137199](https://avd.aquasec.com/nvd/cve-2026-137199) (CRITICAL,
+  fixed in 7.1.0 and 6.0.7). The proxy never spawns a process through it, so
+  the vulnerable code is not reachable; the finding still shows in every scan
+  of an image built from 0.10.6 or earlier. `cross-env` is removed, and with
+  it `cross-spawn`, `which`, `isexe`, `path-key`, `shebang-command`,
+  `shebang-regex` and `@epic-web/invariant`. **Action:** rebuild the image from
+  this release.
+
+### Changed
+
+- **Development only (#217).** `@biomejs/biome` moves to 2.6.7, `jose`, which
+  the tests sign tokens with, to 6.2.17, `supertest` to 7.3.2, `vite` to 8.3.8
+  and `vitest` to 5.1.0. None of them reach the image.
+
 ## [0.10.6] — 2026-11-18
 
 This release removes Node's C headers from the runtime image. Nothing in the
