@@ -12,7 +12,6 @@
   "dependencies": {
     "@o3co/ts.hocon": "^1.14.3",
     "cors": "2.8.x",
-    "cross-env": "10.1.x",
     "express": "^5.3.0",
     "express-http-proxy": "^2.1.2",
     "pino": "^10.4.0",
