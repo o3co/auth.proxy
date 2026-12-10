@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@o3co/ts.hocon':
-        specifier: ^1.14.3
-        version: 1.14.3(zod@4.6.7)
+        specifier: ^1.14.5
+        version: 1.14.5(zod@4.6.7)
       cors:
         specifier: 2.8.x
         version: 2.8.6
@@ -324,8 +324,8 @@ packages:
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
 
-  '@o3co/ts.hocon@1.14.3':
-    resolution: {integrity: sha512-eiqxkHVvfV0ZQsk0oT3V7HYP8/UGKqpL66kG2zxndHDqoNLCPMtAiKMr+5IJ+wM9y1KfZxJBX7598i28Tqc/zg==}
+  '@o3co/ts.hocon@1.14.5':
+    resolution: {integrity: sha512-xatc/93RZc3Pe130ig4jwp6j3HyX2xlDJGWq+rY6rV5mSuy9dyiieqrC9AQaLk2k7LH0BL/+QR0DhrdHYzT4sg==}
     engines: {node: '>=22'}
     peerDependencies:
       smol-toml: '>=1.0.0'
@@ -1354,7 +1354,7 @@ snapshots:
 
   '@noble/hashes@1.8.0': {}
 
-  '@o3co/ts.hocon@1.14.3(zod@4.6.7)':
+  '@o3co/ts.hocon@1.14.5(zod@4.6.7)':
     optionalDependencies:
       zod: 4.6.7
 
