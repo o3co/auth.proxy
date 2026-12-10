@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.8] — 2026-12-10
+
+This release moves the image to Node 24.24, the fix of Node.js's December
+2026 security release. Nothing in the proxy's behaviour or configuration
+changes. **Rebuild your images.**
+
+### Security
+
+- **The image runs Node 24.24 (#226).** Node.js's
+  [December 2026 security release](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+  fixes Node 24 in 24.24.0 alone; the 24.22 minor the image followed gets none
+  of its fixes. They include four High issues: a TLS client that stays
+  `authorized` after renegotiating to an untrusted certificate
+  (CVE-2026-143942), IP SAN matching skipped for a bracketed IPv6 literal
+  (CVE-2026-143943), an HTTP/2 use-after-free (CVE-2026-143941) and a PEM key
+  that blocks the event loop (CVE-2026-143948), with Medium issues in TLS
+  session resumption, SNI and mTLS checks. Both Dockerfile stages now build
+  `FROM node:24.24-alpine`, and CI and the release workflow run Node 24.24.
+  **Action:** rebuild the image from this release with `--pull`.
+
 ## [0.10.7] — 2026-12-02
 
 This release removes `cross-env`, and with it `cross-spawn`, from the runtime
